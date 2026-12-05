@@ -41,6 +41,10 @@ def main():
         sys.exit("entry must name a concrete price and a concrete catalyst")
     if "30% off its high" not in text:
         sys.exit("entry must face the main risk in its own pick")
+    lowered = text.lower()
+    for cliche in ("digital gold", "all-weather", "safe haven", "hedge"):
+        if cliche in lowered:
+            sys.exit("entry must argue its own angle, not a recycled slogan")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
